@@ -53,6 +53,7 @@ window.TravelDay=(()=>{
   if(!info?.active){shareNotice.innerHTML='<strong>지금 남기는 의견은 이 기기에만 저장돼요</strong><p>같은 링크를 열어도 다른 가족의 휴대폰에는 댓글·펭귄 투표·체크가 보이지 않아요. 공동 연결 후 두 휴대폰 확인이 필요해요.</p>';return}
   const proof=proofState(info,state.comments,instance);
   shareNotice.innerHTML=proof.confirmed?'<strong>다른 기기에서 확인 완료 · 지금 의견은 가족방에 저장돼요</strong><p>이 기기의 확인 댓글을 다른 기기에서 보고 응답한 기록을 수신했습니다. 전송 오류가 나면 공유 완료로 표시하지 않아요.</p>':'<strong>'+(proof.live?'가족방 연결됨 · 다른 휴대폰 표시 확인 전':'가족방 저장·수신 상태 확인 중')+'</strong><p>실제 공유 확인: 이 휴대폰에서 아래 확인 댓글을 남기고, 다른 가족 휴대폰에서 그 댓글을 본 뒤 ‘이 휴대폰에서 확인했어요’를 누르세요. 응답이 돌아온 뒤에만 공유 확인 완료로 바뀝니다.</p><button class="btn small" id="startShareProof" '+(proof.live?'':'disabled')+'>이 휴대폰에서 공유 확인 시작</button>';
+  shareNotice.innerHTML='<details><summary>가족 공유 상태 확인</summary>'+shareNotice.innerHTML+'</details>';
   if(proof.live&&proof.other)shareNotice.insertAdjacentHTML('beforeend','<p>다른 기기가 남긴 확인 댓글이 보여요.</p><button class="btn small" id="ackShareProof">이 휴대폰에서 확인했어요</button>');
   const add=(text,shareProof)=>{if(state.comments.length>=500){toast('댓글이 많아 확인 기록을 추가할 수 없어요.');return}state.comments.push({id:uid(),author:window.FamilySync.displayName(),topic:'전체 여행',text,date:new Date().toISOString(),shareProof});persist();renderMessages();refreshShare()};
   if($('#startShareProof'))$('#startShareProof').onclick=()=>{if(!proof.request)add('가족 공유 확인: 다른 휴대폰에서 이 댓글이 보이면 확인 버튼을 눌러주세요.',{kind:'request',senderDevice:instance});else toast('다른 휴대폰에서 확인 댓글을 보고 응답해주세요.')};
