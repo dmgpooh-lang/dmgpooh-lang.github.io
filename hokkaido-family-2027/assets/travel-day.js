@@ -50,7 +50,7 @@ window.TravelDay=(()=>{
  }
  function refreshShare(){
   const info=window.FamilySync?.connectionInfo?.();
-  if(!info?.active){shareNotice.innerHTML='<strong>지금 남기는 의견은 이 기기에만 저장돼요</strong><p>같은 링크를 열어도 다른 가족의 휴대폰에는 댓글·펭귄 투표·체크가 보이지 않아요. 공동 연결 후 두 휴대폰 확인이 필요해요.</p>';return}
+  if(!info?.active){shareNotice.innerHTML='<strong>지금 남기는 의견은 이 기기에만 저장돼요</strong><p>받은 가족 전용 링크로 열면 자동으로 함께 쓰는 공간에 연결돼요.</p>';return}
   const proof=proofState(info,state.comments,instance);
   shareNotice.innerHTML=proof.confirmed?'<strong>다른 기기에서 확인 완료 · 지금 의견은 가족방에 저장돼요</strong><p>이 기기의 확인 댓글을 다른 기기에서 보고 응답한 기록을 수신했습니다. 전송 오류가 나면 공유 완료로 표시하지 않아요.</p>':'<strong>'+(proof.live?'가족방 연결됨 · 다른 휴대폰 표시 확인 전':'가족방 저장·수신 상태 확인 중')+'</strong><p>실제 공유 확인: 이 휴대폰에서 아래 확인 댓글을 남기고, 다른 가족 휴대폰에서 그 댓글을 본 뒤 ‘이 휴대폰에서 확인했어요’를 누르세요. 응답이 돌아온 뒤에만 공유 확인 완료로 바뀝니다.</p><button class="btn small" id="startShareProof" '+(proof.live?'':'disabled')+'>이 휴대폰에서 공유 확인 시작</button>';
   shareNotice.innerHTML='<details><summary>가족 공유 상태 확인</summary>'+shareNotice.innerHTML+'</details>';
